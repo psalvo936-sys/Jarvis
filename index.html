@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#020814" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="J.A.R.V.I.S." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>J.A.R.V.I.S. Ultra iPad Console</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <style>
+    :root{
+      --bg:#020814;--bg2:#00030a;--cyan:#73e7ff;--cyan2:#d9fbff;--blue:#189cff;--line:rgba(115,231,255,.28);
+      --panel:rgba(3,17,32,.66);--panel2:rgba(0,8,18,.56);--text:#e7fbff;--muted:#83b4c5;--green:#8bffd0;--amber:#ffdd8d;--red:#ff7396;
+      --shadow:0 0 38px rgba(62,218,255,.14), inset 0 0 28px rgba(115,231,255,.045);
+    }
+    *{box-sizing:border-box} html,body{height:100%}
+    body{margin:0;overflow:hidden;background:radial-gradient(circle at 50% 32%,rgba(28,169,255,.22),transparent 28rem),radial-gradient(circle at 84% 6%,rgba(51,92,255,.18),transparent 18rem),linear-gradient(180deg,var(--bg),var(--bg2));color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased;touch-action:manipulation}
+    canvas#stars,canvas#hud{position:fixed;inset:0;width:100vw;height:100vh;z-index:0}.scan,.vignette,.grid{position:fixed;inset:0;pointer-events:none}.scan{z-index:3;opacity:.075;background:repeating-linear-gradient(180deg,rgba(255,255,255,.35) 0,rgba(255,255,255,.35) 1px,transparent 1px,transparent 5px);mix-blend-mode:screen}.vignette{z-index:5;box-shadow:inset 0 0 180px #000,inset 0 0 80px rgba(22,201,255,.16)}.grid{z-index:1;opacity:.13;background-image:linear-gradient(rgba(115,231,255,.28) 1px,transparent 1px),linear-gradient(90deg,rgba(115,231,255,.28) 1px,transparent 1px);background-size:52px 52px;transform:perspective(850px) rotateX(64deg) translateY(30vh) scale(1.55);transform-origin:bottom center}
+    .app{position:relative;z-index:4;height:100vh;padding:max(16px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));display:grid;grid-template-rows:auto 1fr auto;gap:12px}.bar,.panel{border:1px solid var(--line);background:linear-gradient(180deg,rgba(6,25,48,.72),rgba(2,9,20,.48));backdrop-filter:blur(18px);box-shadow:var(--shadow)}.bar{border-radius:20px;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;gap:12px;align-items:center;min-width:0}.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:900;color:#031420;letter-spacing:-1px;background:radial-gradient(circle,#fff 0 10%,#bcfbff 11% 31%,#55dfff 32% 64%,#145fa8 100%);box-shadow:0 0 22px rgba(115,231,255,.72),inset 0 0 12px rgba(255,255,255,.8)}h1{margin:0;font-size:clamp(18px,3vw,31px);letter-spacing:.16em;white-space:nowrap}.sub{color:var(--muted);font-size:12px;text-transform:uppercase;letter-spacing:.14em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.status{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.11em;font-size:12px;color:var(--green);white-space:nowrap}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 16px var(--green)}
+    main{display:grid;grid-template-columns:minmax(330px,.95fr) minmax(360px,.58fr);gap:12px;min-height:0}.stage{position:relative;overflow:hidden;border-radius:26px;display:grid;grid-template-rows:1fr auto;min-height:0}.orbwrap{position:relative;display:grid;place-items:center;min-height:0}.rings{position:relative;width:min(68vw,680px,70vh);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;filter:drop-shadow(0 0 20px rgba(115,231,255,.35))}.rings:before,.rings:after{content:"";position:absolute;border-radius:50%;border:1px dashed rgba(115,231,255,.35)}.rings:before{inset:0;animation:spin 26s linear infinite}.rings:after{inset:12%;animation:spinR 18s linear infinite;border-style:solid;opacity:.42}.ringA,.ringB,.ringC{position:absolute;border-radius:50%;border:1px solid rgba(115,231,255,.18)}.ringA{inset:21%;animation:spin 13s linear infinite}.ringB{inset:32%;border-style:dashed;animation:spinR 9s linear infinite}.ringC{inset:43%;box-shadow:0 0 35px rgba(115,231,255,.14) inset}.core{width:98px;height:98px;border-radius:50%;background:radial-gradient(circle,#fff 0 8%,#dffbff 9% 19%,#77ecff 20% 36%,#159dff 37% 60%,transparent 61%);box-shadow:0 0 22px #fff,0 0 58px rgba(115,231,255,.95),0 0 160px rgba(24,156,255,.62);animation:breathe 1.7s ease-in-out infinite}.stateword{position:absolute;inset:auto 18px 18px 18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;color:var(--muted);letter-spacing:.18em;font-size:11px;text-transform:uppercase}.stateword span{border:1px solid rgba(115,231,255,.18);border-radius:999px;padding:8px;background:rgba(0,8,18,.38)}.diag{position:absolute;left:18px;top:18px;color:var(--cyan);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.7;opacity:.75;letter-spacing:.08em}.hudtitle{position:absolute;right:18px;top:18px;color:var(--cyan2);letter-spacing:.22em;font-size:12px;text-transform:uppercase}.ticker{border-top:1px solid rgba(115,231,255,.17);padding:10px 14px;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(0,8,18,.36)}
+    aside{display:grid;grid-template-rows:auto 1fr auto;gap:12px;min-height:0}.settings{padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.settings details{grid-column:1/-1}.settings summary{cursor:pointer;color:var(--cyan2);font-weight:800;letter-spacing:.08em;text-transform:uppercase}.settinggrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.full{grid-column:1/-1}label{display:grid;gap:5px;color:var(--muted);font-size:11px;letter-spacing:.08em;text-transform:uppercase}input,textarea,select{width:100%;font:inherit;color:var(--text);background:rgba(0,7,17,.72);border:1px solid rgba(115,231,255,.25);border-radius:13px;padding:10px 11px;outline:none}textarea{min-height:72px;resize:vertical;text-transform:none;letter-spacing:normal}input:focus,textarea:focus,select:focus{border-color:rgba(217,251,255,.8);box-shadow:0 0 0 3px rgba(115,231,255,.12)}.log{min-height:0;overflow:auto;padding:13px;display:flex;flex-direction:column;gap:10px}.msg{border:1px solid rgba(115,231,255,.22);background:rgba(0,7,17,.56);border-radius:16px;padding:11px 12px;line-height:1.42;box-shadow:inset 0 0 18px rgba(115,231,255,.04)}.msg .role{font-size:11px;color:var(--cyan);text-transform:uppercase;letter-spacing:.17em;margin-bottom:5px;font-weight:800}.msg.user{border-color:rgba(139,255,208,.3)}.msg.user .role{color:var(--green)}.msg.system{border-color:rgba(255,221,141,.28)}.msg.system .role{color:var(--amber)}.msg.error{border-color:rgba(255,115,150,.46);color:#ffe4ea}.action{border:1px solid rgba(139,255,208,.28);background:rgba(5,36,31,.38);border-radius:15px;padding:10px;margin-top:8px}.action strong{color:var(--green)}.composer{padding:12px;display:grid;gap:10px}.row{display:flex;gap:9px;align-items:center}.row>*{flex:1}.row .small{flex:.42}button{appearance:none;border:1px solid rgba(115,231,255,.35);background:linear-gradient(180deg,rgba(32,174,255,.25),rgba(0,48,94,.45));color:var(--text);border-radius:14px;padding:11px 12px;font:inherit;font-weight:900;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;box-shadow:0 0 18px rgba(115,231,255,.12),inset 0 0 18px rgba(255,255,255,.04)}button:active{transform:translateY(1px)}button.alt{background:linear-gradient(180deg,rgba(139,255,208,.14),rgba(0,52,48,.36));border-color:rgba(139,255,208,.35)}button.warn{background:linear-gradient(180deg,rgba(255,221,141,.15),rgba(86,59,0,.37));border-color:rgba(255,221,141,.35)}button.danger{background:linear-gradient(180deg,rgba(255,115,150,.16),rgba(72,0,26,.35));border-color:rgba(255,115,150,.35)}.chips{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid rgba(115,231,255,.2);border-radius:999px;padding:8px 10px;font-size:12px;color:var(--muted);background:rgba(0,8,18,.4);cursor:pointer}.chip:hover{color:var(--text);border-color:rgba(115,231,255,.45)}.mini{font-size:11px;color:var(--muted);line-height:1.35}.meter{height:8px;border-radius:99px;background:rgba(115,231,255,.12);overflow:hidden;border:1px solid rgba(115,231,255,.17)}.meter i{display:block;height:100%;width:32%;background:linear-gradient(90deg,#159dff,#73e7ff,#fff);box-shadow:0 0 16px rgba(115,231,255,.8);transition:width .25s}.hidden{display:none!important}@keyframes spin{to{transform:rotate(360deg)}}@keyframes spinR{to{transform:rotate(-360deg)}}@keyframes breathe{50%{transform:scale(1.07);filter:brightness(1.18)}}@media (max-width:900px){body{overflow:auto}.app{height:auto;min-height:100vh}main{grid-template-columns:1fr}.stage{min-height:46vh}.settings,.settinggrid{grid-template-columns:1fr}.rings{width:min(88vw,520px)}.stateword{grid-template-columns:repeat(2,1fr)}h1{white-space:normal}.status{display:none}}@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+<canvas id="stars"></canvas><canvas id="hud"></canvas><div class="grid"></div><div class="scan"></div><div class="vignette"></div>
+<div class="app">
+  <header class="bar">
+    <div class="brand"><div class="logo">J</div><div><h1>J.A.R.V.I.S.</h1><div class="sub">Italian Ultra iPad Console · Assistente personale operativo</div></div></div>
+    <div class="status"><span class="dot"></span><span id="statusText">Operativo</span></div>
+  </header>
+  <main>
+    <section class="panel stage">
+      <div class="orbwrap">
+        <div class="diag" id="diag">CORE: ONLINE<br>VOICE: ITA-HUD<br>LINK: LOCAL<br>MODE: SIGNORE</div>
+        <div class="hudtitle">ULTRA HUD</div>
+        <div class="rings"><div class="ringA"></div><div class="ringB"></div><div class="ringC"></div><div class="core" id="core"></div></div>
+        <div class="stateword"><span>Analisi</span><span>Voce</span><span>Comandi</span><span>Shortcuts</span></div>
+      </div>
+      <div class="ticker" id="ticker">Pronto. Dica pure, signore.</div>
+    </section>
+    <aside>
+      <section class="panel settings">
+        <label>Modalità cervello
+          <select id="mode"><option value="demo">Demo locale</option><option value="openai">OpenAI API</option></select>
+        </label>
+        <label>Modello
+          <input id="model" value="gpt-5.5" autocomplete="off" />
+        </label>
+        <label class="full">OpenAI API key / Proxy URL
+          <input id="apiKey" type="password" placeholder="sk-... oppure lascia vuoto e usa proxy" autocomplete="off" />
+        </label>
+        <label class="full">Proxy endpoint opzionale
+          <input id="proxyUrl" placeholder="https://tuo-dominio.example/api/jarvis" autocomplete="off" />
+        </label>
+        <details>
+          <summary>Configurazione avanzata</summary>
+          <div class="settinggrid">
+            <label>Voce browser
+              <select id="voiceSelect"></select>
+            </label>
+            <label>Motore voce
+              <select id="voiceEngine"><option value="browser">Browser iPad</option><option value="openai">OpenAI TTS</option><option value="mute">Muto</option></select>
+            </label>
+            <label>Voce OpenAI
+              <select id="openaiVoice"><option>ash</option><option>ballad</option><option>coral</option><option>echo</option><option>fable</option><option>onyx</option><option>nova</option><option>sage</option><option>shimmer</option><option>verse</option><option>alloy</option></select>
+            </label>
+            <label>Velocità
+              <input id="rate" type="range" min="0.72" max="1.08" step="0.01" value="0.88" />
+            </label>
+            <label>Tono
+              <input id="pitch" type="range" min="0.65" max="1.05" step="0.01" value="0.78" />
+            </label>
+            <label>Volume
+              <input id="volume" type="range" min="0" max="1" step="0.01" value="1" />
+            </label>
+            <label class="full">Memoria locale / preferenze
+              <textarea id="memory">L'utente vuole un assistente in italiano, elegante, futuristico, molto operativo su iPad, con tono da assistente personale e modalità studio/notarile quando richiesto.</textarea>
+            </label>
+            <label class="full">Profilo voce originale sicuro
+              <textarea id="voiceProfile">Voce maschile italiana adulta, bassa, calma, elegante, precisa, con dizione pulita. Tono da assistente privato tecnologico, formale ma non freddo. Leggera colorazione futuristica. Non imitare attori, doppiatori o personaggi esistenti.</textarea>
+            </label>
+          </div>
+        </details>
+      </section>
+      <section class="panel log" id="log"></section>
+      <section class="panel composer">
+        <textarea id="input" placeholder="Scrivi o detta con il microfono della tastiera iPad: “Jarvis, crea un promemoria per domani alle 9…”"></textarea>
+        <div class="meter"><i id="meterFill"></i></div>
+        <div class="row">
+          <button id="sendBtn">Invia</button><button id="recBtn" class="alt">Registra</button><button id="speakBtn" class="warn small">Voce</button>
+        </div>
+        <div class="chips">
+          <span class="chip" data-q="Jarvis, buongiorno. Dammi un briefing rapido della giornata.">Briefing</span>
+          <span class="chip" data-q="Jarvis, prepara una bozza email formale.">Email</span>
+          <span class="chip" data-q="Jarvis, crea un promemoria importante.">Promemoria</span>
+          <span class="chip" data-q="Jarvis, attiva modalità studio notarile e analizza un documento.">Studio</span>
+          <span class="chip" data-q="Jarvis, apri Note e crea una nota operativa.">Note</span>
+        </div>
+        <div class="mini">Per il controllo iPad: crea le scorciatoie indicate nel file <b>SHORTCUTS_COMANDI.md</b>. Questa console invia loro testo e comandi.</div>
+      </section>
+    </aside>
+  </main>
+  <footer class="bar mini">Sistema locale demo + OpenAI API opzionale. Le azioni critiche richiedono conferma. Voce originale, non clonata.</footer>
+</div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const log=$('log'), input=$('input'), statusText=$('statusText'), ticker=$('ticker'), diag=$('diag'), meterFill=$('meterFill');
+const SETTINGS=['mode','model','apiKey','proxyUrl','voiceEngine','openaiVoice','rate','pitch','volume','memory','voiceProfile'];
+const SYSTEM_PROMPT=`Sei J.A.R.V.I.S., assistente personale avanzato in italiano dell'utente.
+Stile: elegante, calmo, autorevole, futuristico, molto pratico. Puoi dire “signore” in modo naturale, senza esagerare.
+Non fingere di essere il personaggio Marvel, non imitare voci reali, attori o doppiatori. Sei un assistente originale ispirato all'idea di un maggiordomo tecnologico.
+Obiettivi: capire il comando, rispondere con precisione, proporre una singola azione operativa quando utile, proteggere privacy e riservatezza.
+Su email, calendari, file, cancellazioni, invii o contenuti legali/notarili: crea bozze e chiedi conferma prima dell'azione finale.
+Se l'utente chiede modalità studio/notarile: usa struttura rigorosa: fatti, dubbi, rischi, prossimi passi. Non dare pareri legali definitivi.
+Quando una richiesta può essere eseguita su iPad tramite Shortcuts, inserisci alla fine una riga esattamente così: [[SHORTCUT:nome|testo]] dove nome è uno tra JARVIS Note, JARVIS Promemoria, JARVIS Email, JARVIS Agenda, JARVIS Apri App, JARVIS Studio.
+Rispondi in modo spettacolare ma utile. Niente frasi lunghissime se il comando è operativo.`;
+const transcript=[];let lastAnswer='Certamente, signore. Sono operativo.';let mediaRecorder=null;let recChunks=[];let energy=0;
+function loadSettings(){SETTINGS.forEach(k=>{const v=localStorage.getItem('jarvis_'+k);if(v!==null&&$(k))$(k).value=v;});}
+function saveSettings(){SETTINGS.forEach(k=>{if($(k))localStorage.setItem('jarvis_'+k,$(k).value);});}
+function setStatus(s){statusText.textContent=s;ticker.textContent=s;}
+function addMsg(role,text,cls=''){const div=document.createElement('div');div.className='msg '+(role==='UTENTE'?'user':role==='SISTEMA'?'system':'')+' '+cls;div.innerHTML='<div class="role">'+escapeHtml(role)+'</div><div>'+formatText(text)+'</div>';log.appendChild(div);log.scrollTop=log.scrollHeight;return div;}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#039;'}[m]));}
+function formatText(s){return escapeHtml(s).replace(/\n/g,'<br>').replace(/\[\[SHORTCUT:([^|\]]+)\|([^\]]+)\]\]/g,(m,name,payload)=>renderActionHtml(name,payload));}
+function renderActionHtml(name,payload){const url='shortcuts://run-shortcut?name='+encodeURIComponent(name)+'&input=text&text='+encodeURIComponent(payload);return `<div class="action"><strong>Azione iPad pronta:</strong> ${escapeHtml(name)}<br><span>${escapeHtml(payload)}</span><br><br><button onclick="location.href='${url.replace(/'/g,'%27')}'">Esegui su iPad</button></div>`;}
+function cleanForSpeech(s){return String(s).replace(/\[\[SHORTCUT:[^\]]+\]\]/g,'').replace(/[*_#`]/g,'').trim();}
+function systemWithMemory(){return SYSTEM_PROMPT+'\n\nMemoria locale utile:\n'+$('memory').value+'\n\nProfilo voce richiesto:\n'+$('voiceProfile').value;}
+function parseOpenAIText(data){if(data.output_text)return data.output_text;let out='';for(const item of (data.output||[])){for(const c of (item.content||[])){out+=c.text||c.output_text||'';}}return out||JSON.stringify(data).slice(0,1000);}
+async function askOpenAI(q){const proxy=$('proxyUrl').value.trim();const key=$('apiKey').value.trim();const body={model:$('model').value.trim()||'gpt-5.5',instructions:systemWithMemory(),input:q,max_output_tokens:900};
+  if(proxy){const r=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'response',body})});if(!r.ok)throw new Error(await r.text());const data=await r.json();return data.output_text||parseOpenAIText(data);} 
+  if(!key)throw new Error('Inserisci una API key OpenAI oppure usa modalità Demo locale.');
+  const r=await fetch('https://api.openai.com/v1/responses',{method:'POST',headers:{'Authorization':'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());const data=await r.json();return parseOpenAIText(data);
+}
+function inferShortcut(q){const t=q.toLowerCase();if(/promemoria|ricordami|reminder|scadenza/.test(t))return ['JARVIS Promemoria',q];if(/email|mail|messaggio formale|bozza/.test(t))return ['JARVIS Email',q];if(/agenda|calendario|appuntamento|riunione/.test(t))return ['JARVIS Agenda',q];if(/nota|note|appunti/.test(t))return ['JARVIS Note',q];if(/documento|atto|notarile|studio|analizza/.test(t))return ['JARVIS Studio',q];if(/apri|lancia|avvia/.test(t))return ['JARVIS Apri App',q];return null;}
+function demoResponse(q){const t=q.toLowerCase();let r='Certamente, signore. Ho analizzato la richiesta. ';if(/buongiorno|briefing|giornata/.test(t)){r+='Briefing operativo: priorità alta agli impegni in agenda, controllo comunicazioni importanti, verifica promemoria e preparazione documenti necessari. Posso avviare il riepilogo tramite Comandi Rapidi.';}else if(/email|mail/.test(t)){r+='Preparo una bozza email formale: oggetto chiaro, apertura cortese, corpo sintetico, chiusura professionale. Prima dell\'invio richiederò conferma.';}else if(/promemoria|ricordami/.test(t)){r+='Creo il promemoria come attività da confermare. Se mi indichi data e ora, lo trasformo in istruzione precisa per iPad.';}else if(/studio|notarile|documento|atto/.test(t)){r+='Modalità studio attivata. Procederò con struttura: elementi presenti, incongruenze, punti critici, domande aperte, prossimi passi. Non emetterò conclusioni definitive senza verifica umana.';}else if(/note|nota/.test(t)){r+='Preparo una nota operativa ordinata, con titolo, punti chiave e prossima azione.';}else{r+='Posso rispondere, sintetizzare, preparare bozze e generare un comando per iPad. Per azioni sensibili chiederò sempre conferma.';}const sc=inferShortcut(q);if(sc)r+='\n\n[[SHORTCUT:'+sc[0]+'|'+sc[1].replace(/\]/g,'')+']]';return r;}
+async function send(){const q=input.value.trim();if(!q)return;saveSettings();addMsg('UTENTE',q);transcript.push({role:'user',content:q});input.value='';setStatus('Elaborazione in corso…');pulse(82);try{let ans=$('mode').value==='openai'?await askOpenAI(q):demoResponse(q);lastAnswer=ans;addMsg('J.A.R.V.I.S.',ans);transcript.push({role:'assistant',content:ans});setStatus('Analisi completata.');await speak(cleanForSpeech(ans));}catch(e){addMsg('SISTEMA','Errore: '+(e.message||e),'error');setStatus('Errore operativo.');}}
+async function transcribeBlob(blob){const proxy=$('proxyUrl').value.trim();const key=$('apiKey').value.trim();if(proxy){const fd=new FormData();fd.append('type','transcription');fd.append('file',blob,'jarvis-recording.webm');const r=await fetch(proxy,{method:'POST',body:fd});if(!r.ok)throw new Error(await r.text());const data=await r.json();return data.text||'';}if(!key)throw new Error('Per trascrivere la voce serve API key OpenAI o proxy. In alternativa usa il microfono della tastiera iPad.');const fd=new FormData();fd.append('model','gpt-4o-mini-transcribe');fd.append('file',blob,'jarvis-recording.webm');fd.append('language','it');const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+key},body:fd});if(!r.ok)throw new Error(await r.text());const data=await r.json();return data.text||'';}
+async function toggleRecording(){if(mediaRecorder&&mediaRecorder.state==='recording'){mediaRecorder.stop();setStatus('Trascrizione audio…');return;}try{if(!navigator.mediaDevices||!window.MediaRecorder)throw new Error('Registrazione web non supportata qui. Usa il microfono della tastiera iPad.');const stream=await navigator.mediaDevices.getUserMedia({audio:true});recChunks=[];mediaRecorder=new MediaRecorder(stream);mediaRecorder.ondataavailable=e=>{if(e.data.size)recChunks.push(e.data)};mediaRecorder.onstop=async()=>{stream.getTracks().forEach(t=>t.stop());try{const blob=new Blob(recChunks,{type:'audio/webm'});const text=await transcribeBlob(blob);input.value=text;setStatus('Dettatura acquisita.');if(text)send();}catch(e){addMsg('SISTEMA','Errore registrazione/trascrizione: '+(e.message||e),'error');setStatus('Registrazione non disponibile.');}};mediaRecorder.start();setStatus('Ascolto in corso… tocca Registra per fermare.');pulse(95);}catch(e){addMsg('SISTEMA','Microfono web non disponibile: '+(e.message||e)+'\nSuggerimento: tocca il campo testo e usa il microfono della tastiera iPad.','error');setStatus('Usa dettatura tastiera iPad.');}}
+async function speak(text){if(!text||$('voiceEngine').value==='mute')return;saveSettings();if($('voiceEngine').value==='openai'){try{return await speakOpenAI(text);}catch(e){addMsg('SISTEMA','TTS OpenAI non disponibile, uso voce iPad. Dettaglio: '+(e.message||e),'error');}}return speakBrowser(text);}
+async function speakOpenAI(text){const proxy=$('proxyUrl').value.trim();const key=$('apiKey').value.trim();const body={model:'gpt-4o-mini-tts',voice:$('openaiVoice').value,input:text.slice(0,1900),instructions:$('voiceProfile').value,response_format:'mp3'};let blob;if(proxy){const r=await fetch(proxy,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'speech',body})});if(!r.ok)throw new Error(await r.text());blob=await r.blob();}else{if(!key)throw new Error('API key mancante.');const r=await fetch('https://api.openai.com/v1/audio/speech',{method:'POST',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw new Error(await r.text());blob=await r.blob();}const url=URL.createObjectURL(blob);const audio=new Audio(url);audio.volume=Number($('volume').value);pulse(92);await audio.play();audio.onended=()=>{URL.revokeObjectURL(url);pulse(30)};}
+function speakBrowser(text){return new Promise(resolve=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='it-IT';u.rate=Number($('rate').value);u.pitch=Number($('pitch').value);u.volume=Number($('volume').value);const voices=speechSynthesis.getVoices();const chosen=voices.find(v=>v.name===$('voiceSelect').value)||voices.find(v=>/it/i.test(v.lang))||voices[0];if(chosen)u.voice=chosen;u.onstart=()=>pulse(86);u.onend=()=>{pulse(30);resolve()};u.onerror=()=>resolve();speechSynthesis.speak(u);}catch(e){resolve();}});}
+function populateVoices(){const sel=$('voiceSelect');const old=sel.value;sel.innerHTML='';const voices=speechSynthesis.getVoices();voices.filter(v=>/it|ital/i.test(v.lang+' '+v.name)).concat(voices.filter(v=>!/it|ital/i.test(v.lang+' '+v.name))).forEach(v=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' · '+v.lang;sel.appendChild(o);});if(old)sel.value=old;}
+function pulse(v){energy=Math.max(energy,v);meterFill.style.width=Math.max(10,Math.min(100,v))+'%';document.getElementById('core').style.transform='scale('+(1+v/450)+')';}
+function setup(){loadSettings();populateVoices();speechSynthesis.onvoiceschanged=populateVoices;SETTINGS.forEach(k=>$(k)&&$(k).addEventListener('change',saveSettings));$('sendBtn').onclick=send;$('recBtn').onclick=toggleRecording;$('speakBtn').onclick=()=>speak(cleanForSpeech(lastAnswer));input.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send();}});document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{input.value=c.dataset.q;send();});addMsg('J.A.R.V.I.S.','Operativo, signore. Console Ultra inizializzata. Posso rispondere, parlare, preparare comandi iPad e inviare payload a Comandi Rapidi.');speak('Operativo, signore.');if('serviceWorker' in navigator){navigator.serviceWorker.register('service-worker.js').catch(()=>{});}animate();}
+function animate(){const c=$('stars'),ctx=c.getContext('2d'),h=$('hud'),hx=h.getContext('2d');let W,H,pts=[];function resize(){W=c.width=h.width=innerWidth*devicePixelRatio;H=c.height=h.height=innerHeight*devicePixelRatio;c.style.width=h.style.width=innerWidth+'px';c.style.height=h.style.height=innerHeight+'px';pts=Array.from({length:90},()=>({x:Math.random()*W,y:Math.random()*H,z:Math.random()*1.2+.2,s:Math.random()*1.8+.2}));}resize();addEventListener('resize',resize);let t=0;function frame(){t+=.012;energy*=.94;meterFill.style.width=(18+energy*.7)+'%';ctx.clearRect(0,0,W,H);ctx.fillStyle='rgba(115,231,255,.55)';for(const p of pts){p.y+=p.z*.26*devicePixelRatio;if(p.y>H)p.y=0;ctx.globalAlpha=.18+p.z*.18;ctx.fillRect(p.x,p.y,p.s*devicePixelRatio,p.s*devicePixelRatio);}hx.clearRect(0,0,W,H);const cx=W*.5,cy=H*.52,r=Math.min(W,H)*.23*(1+energy/900);hx.save();hx.translate(cx,cy);for(let i=0;i<4;i++){hx.beginPath();hx.strokeStyle=`rgba(115,231,255,${.09+i*.035})`;hx.lineWidth=(1+i*.3)*devicePixelRatio;hx.setLineDash([10*devicePixelRatio,12*devicePixelRatio]);hx.arc(0,0,r+i*34*devicePixelRatio,t*(i%2?1:-1),Math.PI*1.55+t*(i%2?1:-1));hx.stroke();}hx.restore();diag.innerHTML='CORE: ONLINE<br>VOICE: '+$('voiceEngine').value.toUpperCase()+'<br>LINK: '+($('mode').value==='openai'?'OPENAI':'LOCAL')+'<br>ENERGY: '+Math.round(energy);requestAnimationFrame(frame);}frame();}
+setup();
+</script>
+</body>
+</html>

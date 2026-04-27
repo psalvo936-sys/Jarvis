@@ -1,0 +1,10 @@
+{
+  "name": "J.A.R.V.I.S. Ultra iPad Console",
+  "short_name": "JARVIS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#020814",
+  "theme_color": "#020814",
+  "orientation": "any",
+  "icons": []
+}
